@@ -4,7 +4,7 @@ import DeliveryCompany.ParcelConfig.Parcel;
 
 public class PerishableParcel extends Parcel {
     private static final int SENDCOST = 3;
-    private int timeToLive;
+    private final int timeToLive;
 
     public PerishableParcel(String description, int weight, String deliveryAddress, int sendDay, int timeToLive) {
         super(description, weight, deliveryAddress, sendDay);

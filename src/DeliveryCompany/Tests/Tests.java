@@ -47,6 +47,7 @@ public class Tests {
         boolean result = standardBox.addParcel(new StandardParcel("Кирпич", 15, "Москва", 8));
         Assertions.assertTrue(result);
     }
+
     @Test
     public void testAddParcelBoxOverflow() {
         ParcelBox<StandardParcel> standardBox = new ParcelBox<>(10);

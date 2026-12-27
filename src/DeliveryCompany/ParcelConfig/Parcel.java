@@ -13,6 +13,7 @@ abstract public class Parcel {
         this.deliveryAddress = deliveryAddress;
         this.sendDay = sendDay;
     }
+
     public String getDescription() {
         return description;
     }

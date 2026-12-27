@@ -1,29 +1,28 @@
 package DeliveryCompany.Main;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
-
-import DeliveryCompany.TypeOfParcel.FragileParcel;
 import DeliveryCompany.ParcelConfig.Parcel;
 import DeliveryCompany.ParcelConfig.ParcelBox;
 import DeliveryCompany.ParcelConfig.Trackable;
+import DeliveryCompany.TypeOfParcel.FragileParcel;
 import DeliveryCompany.TypeOfParcel.PerishableParcel;
 import DeliveryCompany.TypeOfParcel.StandardParcel;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
 
 public class DeliveryApp {
 
     private static final Scanner scanner = new Scanner(System.in);
     private static final List<Parcel> allParcels = new ArrayList<>();
-    private static List<Trackable> trackingParcels = new ArrayList<>();
+    private static final List<Trackable> trackingParcels = new ArrayList<>();
 
-    private static ParcelBox<StandardParcel> standardBox = new ParcelBox<>(15);
-    private static ParcelBox<FragileParcel> fragileBox = new ParcelBox<>(10);
-    private static ParcelBox<PerishableParcel> perishableBox = new ParcelBox<>(20);
+    private static final ParcelBox<StandardParcel> standardBox = new ParcelBox<>(15);
+    private static final ParcelBox<FragileParcel> fragileBox = new ParcelBox<>(10);
+    private static final ParcelBox<PerishableParcel> perishableBox = new ParcelBox<>(20);
 
 
-
-    public static void main(String[] args) {
+    static void main(String[] args) {
         boolean running = true;
         while (running) {
             showMenu();
@@ -92,13 +91,13 @@ public class DeliveryApp {
         switch (parcelType) {
             case 1:
                 parcel = new StandardParcel(description, weight, deliveryAddress, sendDay);
-                if(!standardBox.addParcel((StandardParcel) parcel)){
+                if (!standardBox.addParcel((StandardParcel) parcel)) {
                     return;
                 }
                 break;
             case 2:
                 parcel = new FragileParcel(description, weight, deliveryAddress, sendDay);
-                if(!fragileBox.addParcel((FragileParcel) parcel)){
+                if (!fragileBox.addParcel((FragileParcel) parcel)) {
                     return;
                 }
                 trackingParcels.add((Trackable) parcel);
@@ -107,7 +106,7 @@ public class DeliveryApp {
                 System.out.println("Введите срок хранения (дней):");
                 int timeToLive = Integer.parseInt(scanner.nextLine());
                 parcel = new PerishableParcel(description, weight, deliveryAddress, sendDay, timeToLive);
-                if(!perishableBox.addParcel((PerishableParcel) parcel)){
+                if (!perishableBox.addParcel((PerishableParcel) parcel)) {
                     return;
                 }
                 break;
@@ -131,10 +130,11 @@ public class DeliveryApp {
         // Посчитать общую стоимость всех доставок и вывести на экран
         int totalCost = 0;
         for (Parcel parcel : allParcels) {
-            totalCost= totalCost+ parcel.calculateDeliveryCost();
+            totalCost = totalCost + parcel.calculateDeliveryCost();
         }
         System.out.println("Общая стоимость доставки: " + totalCost);
     }
+
     private static void updateTracking() {
         if (trackingParcels.isEmpty()) {
             System.out.println("Нет посылок с трекингом.");
@@ -147,6 +147,7 @@ public class DeliveryApp {
             parcel.reportStatus(newLocation);
         }
     }
+
     private static void showBoxContents() {
         System.out.println("Содержимое какой коробки показать?");
         System.out.println("1 — Стандартные");
@@ -180,7 +181,6 @@ public class DeliveryApp {
             System.out.println(p.getDescription());
         }
     }
-
 
 
 }

@@ -9,7 +9,6 @@ public class StandardParcel extends Parcel {
         super(description, weight, deliveryAddress, sendDay);
     }
 
-
     @Override
     protected int getSendCost() {
         return SENDCOST;

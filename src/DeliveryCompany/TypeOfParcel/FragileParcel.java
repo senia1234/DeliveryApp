@@ -20,8 +20,9 @@ public class FragileParcel extends Parcel implements Trackable {
         System.out.println("Посылка " + description + " обёрнута в защитную плёнку");
         super.packageItem();
     }
- @Override
+
+    @Override
     public void reportStatus(String newLocation) {
-     System.out.println("Хрупкая посылка " + description + " изменила местоположение на " + newLocation);
- }
+        System.out.println("Хрупкая посылка " + description + " изменила местоположение на " + newLocation);
+    }
 }
